@@ -1,0 +1,132 @@
+:root {
+    /* for primary shi */
+    --primary: #142B2A;
+    --primary-hover: #24476B;
+
+    /* for bg mga shi */
+    --background: #F8FAFC;
+    --surface: #ffffff;
+
+    /* text */
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+
+    /* status shi */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    /* border shi */
+    --border: #E2E8f0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--background);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: sans-serif, 'Segoe UI', Tahoma, Geneva, Verdana;
+}
+
+.form {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    height: auto;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+    padding: 40px;
+    border-radius: 10px;
+    display: block;
+}
+
+h2 {
+    margin: 0 0 10px 0;
+    color: var(--text-primary);
+}
+
+h2 span {
+    color: var(--primary-hover);
+    font-weight: bold;
+}
+
+p {
+    margin-left: 0;
+    color: var(--text-secondary);
+    margin-top: 0;
+    margin-bottom: 25px;
+    margin-top: 10px;
+}
+
+label {
+    margin-left: 0;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+}
+
+input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-left: 0;
+    margin-top: 7px;
+    margin-bottom: 30px;
+    height: 40px;
+    padding: 0 15px;
+    font-size: 1rem;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 5px;
+}
+
+.login-button {
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    margin-left: 0;
+    margin-top: 0;
+    border: none;
+    background-color: var(--primary);
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-out;
+}
+
+.login-button:hover {
+    background-color: var(--primary-hover);
+}
+
+#status {
+    text-align: center;
+    margin-top: 20px;
+    font-weight: bold;
+    color: rgb(40, 242, 40);
+}
+
+@media screen and (max-width: 500px) {
+    .form {
+        padding: 24px;
+        width: 100%;
+        max-width: 430px;
+    }
+
+    h2 {
+        font-size: 1.3rem;
+        text-align: center;
+    }
+
+    p {
+        font-size: 0.8rem;
+        text-align: center;
+    }
+}
