@@ -1,0 +1,163 @@
+:root {
+    /* for primary shi */
+    --primary: #142B2A;
+    --primary-hover: #24476B;
+
+    /* for bg mga shi */
+    --background: #F8FAFC;
+    --surface: #ffffff;
+
+    /* text */
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+
+    /* status shi */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    /* border shi */
+    --border: #E2E8f0;
+}
+
+body {
+    background-color: var(--background);
+    min-height: 100vh;
+    padding: 16px;
+    box-sizing: border-box;
+    font-family: sans-serif, 'Segoe UI', Tahoma, Geneva, Verdana;
+}
+
+#root {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    flex-direction: column;
+}
+
+h1 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 0;
+}
+
+h1 span {
+    color: var(--primary-hover);
+}
+
+p {
+    margin-top: 0;
+    color: var(--text-secondary);
+}
+
+.create-account {
+    background-color: var(--surface);
+    height: auto;
+    width: 100%;
+    box-sizing: border-box;
+    max-width: 500px;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    display: block;
+}
+
+h3 {
+    margin-top: 0;
+    margin-left: 0;
+    font-weight: bold;
+    margin-bottom: 0;
+}
+
+.fill {
+    margin-left: 0;
+    margin-top: 0;
+    font-size: 0.9rem;
+}
+
+label {
+    margin-left: 0;
+    color: var(--primary);
+}
+
+input {
+    display: block;
+    margin-top: 10px;
+    margin-left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    padding-left: 15px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    outline: none;
+    font-size: 1rem;
+    border-radius: 5px;
+}
+
+select {
+    display: block;
+    margin-top: 10px;
+    margin-left: 0;
+    width: 100%;
+    box-sizing: border-box;
+    height: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    font-size: 1rem;
+    padding-left: 15px;
+    border-radius: 5px;
+}
+
+select:active {
+    border: 1px solid var(--border);
+}
+
+select option:checked {
+    border: 1px solid var(--border);
+    outline: none;
+}
+
+.create-account-btn {
+    margin-left: 0;
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+    font-weight: bold;
+    background-color: var(--primary);
+    border: none;
+    color: var(--surface);
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+a {
+    display: block;
+    text-align: center;
+    margin-top: 40px;
+    text-decoration: none;
+    color: var(--primary-hover);
+}
+
+@media (max-width: 500px) {
+    .create-account {
+        padding: 24px;
+        height: auto;
+    }
+
+    h1 {
+        font-size: 1.9rem;
+    }
+
+    p {
+        font-size: 0.9rem;
+        text-align: center;
+    }
+
+    h3 {
+        text-align: center;
+    }
+}
