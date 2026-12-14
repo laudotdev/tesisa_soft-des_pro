@@ -87,6 +87,10 @@ input {
     border-radius: 5px;
 }
 
+input:active {
+    background: transparent;
+}
+
 .login-button {
     width: 100%;
     box-sizing: border-box;
@@ -106,11 +110,10 @@ input {
     background-color: var(--primary-hover);
 }
 
-#status {
+.error-message {
     text-align: center;
-    margin-top: 20px;
-    font-weight: bold;
-    color: rgb(40, 242, 40);
+    margin-top: 10px;
+    color: red;
 }
 
 @media screen and (max-width: 500px) {
@@ -128,5 +131,15 @@ input {
     p {
         font-size: 0.8rem;
         text-align: center;
+    }
+
+    input {
+        font-size: 0.9rem;
+    }
+}
+
+@media screen and (max-width: 350px) {
+    input {
+        font-size: 0.5rem;
     }
 }

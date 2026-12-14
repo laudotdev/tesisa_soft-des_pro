@@ -68,7 +68,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       });
 
       if (error) {
-        console.error("sign in error occurred: ", error);
+        console.error("Sign in error occurred: ", error);
         return { success: false, error: error.message };
       }
 
@@ -83,7 +83,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
       return { success: true, data };
     } catch (error) {
-      console.error("an error occurred: ", error);
+      console.error("An error occurred: ", error);
       return { success: false, error: "Something went wrong" };
     }
   };

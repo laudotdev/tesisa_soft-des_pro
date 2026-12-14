@@ -1,8 +1,10 @@
 // import React from "react";
 import "../styles/LoginPage.css";
 import React, { useState } from "react";
+import { useRef } from "react";
 import { useAuth } from "../context/AuthContext.tsx";
-import { useNavigate, Link } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom"; // to use Linnk future
+import { validateLogin } from "../validation/loginAndSignupValidation.ts";
 
 const LoginPage = () => {
   // const [fullName, setFullName] = useState("");
@@ -12,23 +14,29 @@ const LoginPage = () => {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
+  const emailRef = useRef<HTMLInputElement>(null);
+  const passwordRef = useRef<HTMLInputElement>(null);
+
   const navigate = useNavigate();
 
   // const auth = UserAuth();
 
   const { loginUser } = useAuth();
-  // const {
-  //   session,
-  //   signupNewUser,
-  //   signInUser,
-  //   signOut: signOutUser,
-  // } = auth?.session;
-  // console.log(session);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
     setError("");
+
+    // validate first
+    if (emailRef.current && passwordRef.current) {
+      const valid = validateLogin(emailRef.current, passwordRef.current);
+
+      if (!valid) {
+        setError("Please fill all the fields");
+        return;
+      }
+    }
 
     try {
       const result = await loginUser({
@@ -43,7 +51,7 @@ const LoginPage = () => {
         setError(result.error ?? "Invalid email or Password");
       }
     } catch (err) {
-      setError("an error occured-login");
+      setError("An error occured-login");
     } finally {
       setLoading(false);
     }
@@ -59,21 +67,21 @@ const LoginPage = () => {
         <label>Email</label>
         <input
           onChange={(e) => setEmail(e.target.value)}
+          ref={emailRef}
           type="text"
           name="number"
           className="email"
           id="email"
           placeholder="e.g., cpelaur****@laupyde.online"
-          required
         />
         <label>Password</label>
         <input
           onChange={(e) => setPassword(e.target.value)}
+          ref={passwordRef}
           type="password"
           name="password"
           id="password"
           className="password"
-          required
           placeholder="Enter your password"
         />
         <button
@@ -84,7 +92,8 @@ const LoginPage = () => {
         >
           Log In
         </button>
-        <p id="status"></p>
+        {error && <p className="error-message">{error}</p>}
+        <Link to="/signup">Create an account</Link>
       </form>
     </>
   );
