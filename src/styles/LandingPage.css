@@ -1,0 +1,36 @@
+:root {
+    /* for primary shi */
+    --primary: #142B2A;
+    --primary-hover: #24476B;
+
+    /* for bg mga shi */
+    --background: #F8FAFC;
+    --surface: #ffffff;
+
+    /* text */
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+
+    /* status shi */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    /* border shi */
+    --border: #E2E8f0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    padding: 90px;
+}
+
+header {
+    display: flex;
+    gap: 1em;
+}

@@ -72,6 +72,7 @@ const LoginPage = () => {
           name="number"
           className="email"
           id="email"
+          
           placeholder="e.g., cpelaur****@laupyde.online"
         />
         <label>Password</label>

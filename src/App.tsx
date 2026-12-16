@@ -1,12 +1,10 @@
-// import { useState } from "react";
-// import LoginPage from "./pages/LoginPage.tsx";
-import Signup from "./pages/SignupPage.tsx";
+import LandingPage from "./pages/LandingPage.tsx";
 // import "./App.css";
 
 function App() {
   return (
     <>
-      <Signup heading="Tesisa" />
+      <LandingPage />
     </>
   );
 }

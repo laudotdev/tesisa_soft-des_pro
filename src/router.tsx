@@ -10,5 +10,5 @@ export const router = createBrowserRouter([
   { path: "/dashboard", element: <Dashboard /> },
   { path: "/login", element: <LoginPage /> },
   { path: "/signup", element: <SignupPage heading="Tesisa" /> },
-  // { path: "/", element: <LoginPage />},
+  // { path: "/lading", element: <LoginPage />},
 ]);
