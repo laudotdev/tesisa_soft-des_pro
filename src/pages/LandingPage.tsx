@@ -1,42 +1,36 @@
 import React from "react";
+import { Navbar } from "../components/Navs.tsx";
 import ImgHelper from "../helper-image/ImgHelper.tsx";
 import "../styles/LandingPage.css";
 
 function LandingPage() {
   return (
     <>
-      <header>
-        {/* <h1>this is the landingpage</h1> */}
-        <h2>
-          Tesis<span>a.</span>
-        </h2>
-
-        <nav className="nav-bars">
-          <ul>
-            <li>Home</li>
-            <li>Features</li>
-            <li>About</li>
-          </ul>
-        </nav>
-        <button className="landing-login">Login</button>
-        <button className="landing-signup">Signup</button>
-      </header>
+      <Navbar />
       <main>
         <section className="home" id="home">
-          <h3>Meet Tesisa,</h3>
-          <h3>Make the members, accountable.</h3>
-          <p>Collaborate, Organize, Track Progress.</p>"
-          <p>
-            Lorem ipsum dolor sit amet, consectetur adipisicing elit. Temporibus
-            sit tempore nobis libero culpa quisquam voluptas corrupti eum
-            inventore excepturi, reiciendis odio itaque tempora, veritatis hic!
-            Debitis reiciendis architecto eaque exercitationem dicta? Beatae
-            obcaecati laboriosam a quam? Nesciunt alias placeat cum unde atque
-            perferendis quos vitae ullam aut maiores. Beatae!
-          </p>
-          <ImgHelper />
-          <button className="landing-get-started">Get Started</button>
-          <button className="landing-learn-more">Learn More</button>
+          <div className="container">
+            <h1 className="meet">Meet Tesisa,</h1>
+            <h2 className="members">Members should be, accountable.</h2>
+            <p className="collab-para">
+              Collaborate, Organize, Track Progress.
+            </p>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipisicing elit.
+              Temporibus sit tempore nobis libero culpa quisquam voluptas
+              corrupti eum inventore excepturi, reiciendis odio itaque tempora,
+              veritatis hic! Debitis reiciendis architecto eaque exercitationem
+              dicta? Beatae obcaecati laboriosam a quam? Nesciunt alias placeat
+              cum unde atque perferendis quos vitae ullam aut maiores. Beatae!
+            </p>
+            <div className="landing-btn">
+              <button className="landing-get-started">Get Started</button>
+              <button className="landing-learn-more">Learn More</button>
+            </div>
+          </div>
+          <div className="img">
+            <ImgHelper />
+          </div>
         </section>
 
         <section className="features" id="features">
