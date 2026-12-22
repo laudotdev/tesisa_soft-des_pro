@@ -51,21 +51,23 @@ body {
 }
 
 .home .img {
-  display: flex;
-  min-width: 0;          /* Prevents flex item from shrinking below content/0 */
-  max-width: 100%;
-  width: 900px;
-  border: 1px solid red;
-  overflow: hidden;
+    display: flex;
+    min-width: 0;
+    /* Prevents flex item from shrinking below content/0 */
+    max-width: 100%;
+    width: 900px;
+    border: 1px solid red;
+    overflow: hidden;
 }
 
 .home .img img {
-  display: block;
-  flex: 1 0 auto;        /* Avoids collapsing width to 0 when resizing */
-  min-width: 0;
-  width: 100%;
-  height: auto;
-  object-fit: cover;
+    display: block;
+    flex: 1 0 auto;
+    /* Avoids collapsing width to 0 when resizing */
+    min-width: 0;
+    width: 100%;
+    height: auto;
+    object-fit: cover;
 }
 
 .meet {
