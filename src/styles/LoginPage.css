@@ -1,145 +1,152 @@
 :root {
-    /* for primary shi */
     --primary: #142B2A;
     --primary-hover: #24476B;
-
-    /* for bg mga shi */
     --background: #F8FAFC;
     --surface: #ffffff;
-
-    /* text */
     --text-primary: #1E293B;
     --text-secondary: #64748B;
-
-    /* status shi */
     --success: #16a34a;
     --warning: #d97706;
     --danger: #dc2626;
-
-    /* border shi */
     --border: #E2E8f0;
 }
 
-* {
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+html,
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--background);
+    color: var(--text-primary);
 }
 
 body {
-    background-color: var(--background);
+    padding: 80px 48px;
+}
+
+.home {
+    width: 100%;
+    max-width: 1200px;
+    margin-right: auto; /* Keeps left edge locked to body's 48px padding */
     display: flex;
-    justify-content: center;
     align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 16px;
-    box-sizing: border-box;
-    font-family: sans-serif, 'Segoe UI', Tahoma, Geneva, Verdana;
+    justify-content: space-between;
+    gap: 48px;
 }
 
-.form {
-    background-color: var(--surface);
-    border: 1px solid var(--border);
+.home .container {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    border: 1px solid red;
+}
+
+.home .img {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 560px;
+    width: 100%;
+    border: 1px solid red;
+    overflow: hidden;
+}
+
+.home .img img {
+    display: block;
+    width: 100%;
     height: auto;
-    width: 100%;
-    max-width: 500px;
-    box-sizing: border-box;
-    padding: 40px;
-    border-radius: 10px;
-    display: block;
 }
 
-h2 {
-    margin: 0 0 10px 0;
+.meet {
+    text-align: left;
+    font-size: 2.75rem;
+    line-height: 1.15;
+    font-weight: bold;
     color: var(--text-primary);
 }
 
-h2 span {
-    color: var(--primary-hover);
+.members {
+    color: rgb(81, 81, 255);
+    font-size: 1.35rem;
     font-weight: bold;
 }
 
-p {
-    margin-left: 0;
-    color: var(--text-secondary);
-    margin-top: 0;
-    margin-bottom: 25px;
-    margin-top: 10px;
+.home .collab-para {
+    font-weight: bold;
 }
 
-label {
-    margin-left: 0;
-    color: var(--text-primary);
-    font-size: 0.9rem;
-}
-
-input {
-    display: block;
-    width: 100%;
-    box-sizing: border-box;
-    margin-left: 0;
-    margin-top: 7px;
-    margin-bottom: 30px;
-    height: 40px;
-    padding: 0 15px;
+.home p {
+    text-align: left;
     font-size: 1rem;
-    border: 1px solid var(--border);
-    outline: none;
-    border-radius: 5px;
+    line-height: 1.6;
 }
 
-input:active {
-    background: transparent;
+.landing-btn {
+    display: flex;
+    gap: 15px;
+    margin-top: 8px;
 }
 
-.login-button {
-    width: 100%;
-    box-sizing: border-box;
+.landing-get-started,
+.landing-learn-more {
+    flex: 1;
     height: 40px;
-    margin-left: 0;
-    margin-top: 0;
-    border: none;
-    background-color: var(--primary);
-    color: white;
+    border-radius: 10px;
     font-weight: bold;
-    border-radius: 5px;
     cursor: pointer;
-    transition: 0.3s ease-out;
 }
 
-.login-button:hover {
-    background-color: var(--primary-hover);
+.landing-get-started {
+    color: #fff;
+    background-color: rgb(81, 81, 255);
+    border: none;
 }
 
-.error-message {
-    text-align: center;
-    margin-top: 10px;
-    color: red;
+.landing-learn-more {
+    color: rgb(81, 81, 255);
+    background-color: transparent;
+    border: 1px solid rgb(81, 81, 255);
 }
 
-@media screen and (max-width: 500px) {
-    .form {
-        padding: 24px;
-        width: 100%;
-        max-width: 430px;
+@media (max-width: 900px) {
+    .home {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 28px;
     }
 
-    h2 {
-        font-size: 1.3rem;
-        text-align: center;
+    .home .img {
+        max-width: 100%;
     }
 
-    p {
-        font-size: 0.8rem;
-        text-align: center;
+    .meet {
+        font-size: 2.1rem;
     }
 
-    input {
-        font-size: 0.9rem;
+    .members {
+        font-size: 1.15rem;
     }
 }
 
-@media screen and (max-width: 350px) {
-    input {
-        font-size: 0.5rem;
+@media (max-width: 500px) {
+    .meet {
+        font-size: 1.75rem;
+    }
+
+    .home p {
+        font-size: 0.95rem;
+    }
+
+    .landing-btn {
+        flex-direction: column;
     }
 }

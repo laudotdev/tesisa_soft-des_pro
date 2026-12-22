@@ -1,74 +1,131 @@
+:root {
+    /* for primary shi */
+    --primary: #142B2A;
+    --primary-hover: #24476B;
+
+    /* for bg mga shi */
+    --background: #F8FAFC;
+    --surface: #ffffff;
+
+    /* text */
+    --text-primary: #1E293B;
+    --text-secondary: #64748B;
+
+    /* status shi */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+
+    /* border shi */
+    --border: #E2E8f0;
+}
+
 * {
     padding: 0;
     margin: 0;
     box-sizing: border-box;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    padding-right: 90px;
 }
 
-header {
+body {
+    padding: clamp(1rem, 5vw, 6.25rem);
+}
+
+.header {
     width: 100%;
-    height: 50px;
+    /* background-color: var(--background); */
+    background-color: #808080;
     position: fixed;
-    padding: 3em 12%;
     top: 0;
+    left: 0;
+    right: 0;
+    /* padding-left: 50px;
+    padding-right: 50px; */
+}
+
+.header .logo {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--text-primary);
+    
+}
+
+span {
+    color: var(--primary-hover);
+}
+
+.header-container {
+    margin: 0 auto;
+    height: 80px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background-color: #686666;
 }
 
-header ul {
-    list-style: none;
-    display: flex;
-    gap: 3em;
-    font-size: 1.2em;
-    font-weight: 500;
-}
-
-
-/* Only style the Login/Signup buttons, NOT the hamburger */
-.nav-links button {
-    border: none;
-    background-color: var(--background);
-    border: 1px solid rgb(81, 81, 255);
-    border-radius: 10px;
-    color: rgb(81, 81, 255);
-    font-weight: bold;
-    cursor: pointer;
-    width: 90px;
-    height: 40px;
-    margin-top: 2%;
-}
-
-.nav-links .signup-btn {
-    background-color: rgb(81, 81, 255);
-    color: white;
-    margin-right: 90px;
-}
-
-.hamburger-btn {
+.navbar {
     display: flex;
     align-items: center;
-    justify-content: center;
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 0.25rem;
+    gap: 24px;
 }
 
-/* --- Desktop: show nav inline, hide hamburger --- */
-@media (min-width: 768px) {
-    .hamburger-btn {
+.navbar a {
+    color: var(--text-primary);
+    font-weight: 300;
+    text-decoration: none;
+    display: inline-flex; /* Helpful if you add icons or extra padding/height */
+    align-items: center;
+    margin-top: auto;
+    margin-bottom: auto;
+    /* display: inline-flex; */
+}
+
+.navbar a:after {
+    text-decoration: underline;
+}
+
+.login-btn, .signup-btn {
+    width: 90px;
+    height: 35px;
+    border: none;
+    background-color: rgb(81, 81, 255);
+    color: var(--surface);
+    outline: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.3s ease-in;
+}
+
+.login-btn {
+    background-color: transparent;
+    color: rgb(81, 81, 255);
+    border: 1px solid rgb(81, 81, 255);
+}
+
+.login-btn:hover {
+    background-color: rgb(81, 81, 255);
+    color: var(--surface);
+}
+
+.signup-btn:hover {
+    background-color: transparent;
+    color: rgb(81, 81, 255);
+    border: 1px solid rgb(81, 81, 255); 
+}
+
+/* Hide on desktop */
+.hamburger-wrapper {
+  display: none;
+}
+
+/* Show on smaller screens */
+@media (max-width: 768px) {
+    .navbar a, button {
         display: none;
     }
 
-    .nav-links {
-        display: flex;
-        /* always visible on desktop */
-        flex-direction: row;
-        gap: 2rem;
-        margin-bottom: 0;
-        padding: 0;
-    }
+  .hamburger-wrapper {
+    display: flex;
+    align-items: center;
+  }
 }

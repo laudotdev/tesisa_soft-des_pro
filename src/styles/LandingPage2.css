@@ -1,0 +1,143 @@
+
+:root {
+  --primary: #142b2a;
+  --primary-hover: #24476b;
+
+  --background: #f8fafc;
+  --surface: #ffffff;
+
+  --text-primary: #1e293b;
+  --text-secondary: #64748b;
+
+  --success: #16a34a;
+  --warning: #d97706;
+  --danger: #dc2626;
+
+  --border: #e2e8f0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: var(--background);
+  padding: clamp(1rem, 5vw, 6.25rem);
+  width: 100%;
+}
+
+/* HEADER */
+
+.header {
+  background: #fecaca;
+  margin-bottom: 20px;
+  height: 80px;
+  width: 100%;
+  padding-inline: clamp(1rem, 4vw, 4rem);
+}
+
+/* MAIN GRID */
+
+main {
+  display: grid;
+  gap: 20px;
+  width: 100%;
+  box-sizing: border-box;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-areas:
+    "hero hero"
+    "features features"
+    "about about"
+    "cta cta";
+}
+
+/* HERO GRID */
+
+.hero {
+  grid-area: hero;
+  margin-top: 100px;
+
+  display: grid;
+  gap: 20px;
+
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-areas:
+    "content sidebar";
+}
+
+.content {
+  grid-area: content;
+  min-height: 300px;
+  background: #bbf7d0;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  min-width: 0;
+  /* width: 100%; */
+  background: #bae6fd;
+}
+
+.hero-image {
+    display: block;
+    width: 100%;
+    /* max-width: 600px; */
+    height: 100%;
+    /* object-fit: contain; */
+}
+
+/* OTHER SECTIONS */
+
+.features {
+  grid-area: features;
+  min-height: 300px;
+  background: #fef08a;
+}
+
+.about {
+  grid-area: about;
+  min-height: 300px;
+  background: #fbcfe8;
+}
+
+.cta {
+  grid-area: cta;
+  min-height: 150px;
+  background: #ddd6fe;
+}
+
+/* FOOTER */
+
+.footer {
+  min-height: 100px;
+  margin-top: 20px;
+  background: #d1d5db;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "hero"
+      "features"
+      "about"
+      "cta";
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+
+    grid-template-areas:
+      "content"
+      "sidebar";
+  }
+}
