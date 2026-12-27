@@ -1,4 +1,3 @@
-import React from "react";
 import { Navbar } from "../components/Navs.tsx";
 import ImgHelper from "../helper-image/ImgHelper.tsx";
 import "../styles/LandingPage.css";

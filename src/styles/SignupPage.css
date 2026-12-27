@@ -134,7 +134,7 @@ select option:checked {
     border-radius: 5px;
 }
 
-a {
+.create-account a {
     display: block;
     text-align: center;
     margin-top: 40px;
