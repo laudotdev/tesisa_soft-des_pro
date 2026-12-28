@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --lp-primary: #142B2A;
+  --lp-primary-hover: #24476B;
+  --lp-blue: #2563EB;
+  --lp-blue-hover: #1D4ED8;
+  --lp-navy: #0F2947;
+  --lp-navy-deep: #0B2038;
+  --lp-bg: #F8FAFC;
+  --lp-surface: #FFFFFF;
+  --lp-text: #1E293B;
+  --lp-muted: #64748B;
+  --lp-border: #E2E8F0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* FIX: no body rule here anymore.
+   Other page CSS files also style body globally, so they were overriding it.
+   Spacing is now on .devs and .devs-content with margin: auto. */
+
+/* FIX: LandingPage2.css sets body { min-width: 320px; }, and body also has
+   overflow-x: hidden. On a screen narrower than 320px, the page stays 320px
+   wide, so the right side gets clipped. :has() targets body ONLY when the
+   Devs page is open, so other pages are not affected. */
+body:has(.devs-page) {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+/* FIX: wrapper only takes full width so the page works inside #root's flex layout. */
+.devs-page {
+  width: 100%;
+  margin-bottom: 100px;
+}
+
+/* FIX: renamed from .content because LandingPage2.css also has a .content rule. */
+.devs-content {
+  /* FIX: auto side margins, width shrinks automatically with the screen. */
+  width: calc(100% - 250px);
+  max-width: none;
+  margin: 80px auto 0;
+  text-align: center;
+}
+
+/* FIX: responsive heading size like the reference image.
+   clamp(min, preferred, max) scales the text automatically with the screen. */
+.devs-content h1 {
+  font-size: clamp(2.4rem, 6vw, 4.75rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: #0B0B0B;
+  margin: 16px 0 12px;
+}
+
+.devs-content p {
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  color: var(--lp-muted);
+  margin: 0;
+}
+
+.dev-profile .para {
+  text-align: justify;
+}
+
+.devs {
+  /* FIX: same responsive approach as your original code:
+     width shrinks by 250px total, and margin: auto creates equal
+     left/right margins that adjust automatically on resize.
+     No flex-wrap, as requested. */
+  width: calc(100% - 250px);
+  max-width: none;
+  margin: 80px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  box-sizing: border-box;
+}
+
+.dev-profile {
+  /* FIX: each card takes equal width in the row and can shrink on wide screens. */
+  flex: 1;
+  min-width: 0;
+  background-color: transparent;
+  text-align: left;
+}
+
+.dev-profile h2 {
+  /* FIX: responsive name size, left aligned like the reference. */
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  color: #111111;
+  margin: 18px 0 4px;
+}
+
+/* FIX: first paragraph is the role (muted, close to the name). */
+.dev-profile h2 + p {
+  font-size: 0.95rem;
+  color: var(--lp-muted);
+  margin: 0 0 14px;
+}
+
+/* FIX: description paragraph responsive and readable. */
+.dev-profile p {
+  font-size: clamp(0.85rem, 1vw, 0.95rem);
+  line-height: 1.6;
+  color: var(--lp-muted);
+  margin: 0 0 14px;
+}
+
+/* FIX: links now show icons instead of text.
+   inline-flex centers the SVG, and black color matches the heading/image effect. */
+.dev-profile a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: 12px;
+  color: #111111;
+  text-decoration: none;
+}
+
+.dev-profile a svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.dev-profile a:hover {
+  color: #000000;
+}
+
+.devs-img {
+  /* FIX: square image like the reference, with rounded corners and cover crop. */
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  display: block;
+  border-radius: 14px;
+
+  /* FIX: black and white image effect.
+     It turns back to full color smoothly when you hover over it. */
+  filter: grayscale(100%);
+  transition: filter 0.35s ease, transform 0.35s ease;
+}
+
+.devs-img:hover {
+  filter: grayscale(0%);
+  transform: scale(1.02);
+}
+
+/* FIX: on small screens it becomes a column, and the auto margin space
+   becomes 20px per side (calc(100% - 40px) + margin: auto). */
+@media (max-width: 768px) {
+  .devs-content {
+    width: calc(100% - 40px);
+    margin: 40px auto 0;
+  }
+
+  .devs {
+    width: calc(100% - 40px);
+    margin: 40px auto 0;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  /* FIX: make each card fit inside the screen so the right side is not clipped. */
+  .dev-profile {
+    flex: none;
+    width: 100%;
+    max-width: 300px;
+  }
+
+  /* FIX: slightly smaller heading on small screens so long words fit. */
+  .devs-content h1 {
+    font-size: 2rem;
+  }
+}

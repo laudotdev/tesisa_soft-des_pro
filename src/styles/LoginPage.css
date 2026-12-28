@@ -8,7 +8,7 @@
     --success: #16a34a;
     --warning: #d97706;
     --danger: #dc2626;
-    --border: #E2E8f0;
+    --border: #E2E8F0;
 }
 
 *,
@@ -20,133 +20,122 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-html,
-body {
-    width: 100%;
-    overflow-x: hidden;
-    background: var(--background);
+/* FIX: styles are scoped to the login form page.
+   Old rules from the landing page (.home, .meet, .landing-btn) were removed
+   because LoginPage.tsx uses .form, not those classes. */
+body:has(.form) {
+    min-height: 100vh;
+    padding: 80px 48px;
+    background-color: var(--background);
     color: var(--text-primary);
 }
 
-body {
-    padding: 80px 48px;
-}
-
-.home {
+.form {
     width: 100%;
-    max-width: 1200px;
-    margin-right: auto; /* Keeps left edge locked to body's 48px padding */
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 48px;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-sizing: border-box;
+    text-align: left;
 }
 
-.home .container {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-    border: 1px solid red;
+.form h2 {
+    margin: 0 0 8px;
+    font-size: 1.75rem;
+    text-align: left;
+    color: var(--text-primary);
 }
 
-.home .img {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 560px;
-    width: 100%;
-    border: 1px solid red;
-    overflow: hidden;
+.form h2 span {
+    color: var(--primary-hover);
 }
 
-.home .img img {
+.form > p {
+    margin: 0 0 24px;
+    text-align: left;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.form label {
+    display: block;
+    margin: 0;
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.form input {
     display: block;
     width: 100%;
-    height: auto;
-}
-
-.meet {
-    text-align: left;
-    font-size: 2.75rem;
-    line-height: 1.15;
-    font-weight: bold;
-    color: var(--text-primary);
-}
-
-.members {
-    color: rgb(81, 81, 255);
-    font-size: 1.35rem;
-    font-weight: bold;
-}
-
-.home .collab-para {
-    font-weight: bold;
-}
-
-.home p {
-    text-align: left;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
-.landing-btn {
-    display: flex;
-    gap: 15px;
-    margin-top: 8px;
-}
-
-.landing-get-started,
-.landing-learn-more {
-    flex: 1;
     height: 40px;
-    border-radius: 10px;
+    margin: 8px 0 20px;
+    padding: 0 15px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    outline: none;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+.form input:focus {
+    border-color: var(--primary-hover);
+}
+
+/* FIX: added missing button styles. */
+.form .login-button {
+    width: 100%;
+    height: 40px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--primary);
+    color: var(--surface);
+    font-size: 1rem;
     font-weight: bold;
     cursor: pointer;
 }
 
-.landing-get-started {
-    color: #fff;
-    background-color: rgb(81, 81, 255);
-    border: none;
+.form .login-button:hover {
+    background-color: var(--primary-hover);
 }
 
-.landing-learn-more {
-    color: rgb(81, 81, 255);
-    background-color: transparent;
-    border: 1px solid rgb(81, 81, 255);
+.form .login-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
-@media (max-width: 900px) {
-    .home {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 28px;
-    }
+.form .error-message {
+    margin: 14px 0 0;
+    color: var(--danger);
+    font-size: 0.9rem;
+    text-align: left;
+}
 
-    .home .img {
-        max-width: 100%;
-    }
+.form a {
+    display: block;
+    margin-top: 24px;
+    text-align: center;
+    color: var(--primary-hover);
+    text-decoration: none;
+}
 
-    .meet {
-        font-size: 2.1rem;
-    }
-
-    .members {
-        font-size: 1.15rem;
-    }
+.form a:hover {
+    text-decoration: underline;
 }
 
 @media (max-width: 500px) {
-    .meet {
-        font-size: 1.75rem;
+    body:has(.form) {
+        padding: 24px 16px;
     }
 
-    .home p {
-        font-size: 0.95rem;
+    .form {
+        padding: 24px;
     }
 
-    .landing-btn {
-        flex-direction: column;
+    .form h2 {
+        font-size: 1.4rem;
     }
 }
