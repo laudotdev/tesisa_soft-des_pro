@@ -1,17 +1,16 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.tsx";
+import { supabaseClient } from "../supabaseClient.tsx";
 
 function Dashboard() {
   const { session, signOut: signOutUser } = useAuth();
-  const navigate = useNavigate();
 
-  const handleSignout = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSignout = async () => {
+    // e.preventDefault();
 
     try {
       await signOutUser();
-      navigate("/login");
     } catch (err) {
       console.error("Error signing out: ", err);
     }

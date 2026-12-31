@@ -1,6 +1,6 @@
 // import React from "react";
 import "../styles/LoginPage.css";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRef } from "react";
 import { useAuth } from "../context/AuthContext.tsx";
 import { useNavigate, Link } from "react-router-dom"; // to use Linnk future
@@ -18,8 +18,6 @@ const LoginPage = () => {
   const passwordRef = useRef<HTMLInputElement>(null);
 
   const navigate = useNavigate();
-
-  // const auth = UserAuth();
 
   const { loginUser } = useAuth();
 
@@ -56,6 +54,16 @@ const LoginPage = () => {
       setLoading(false);
     }
   };
+
+  // for token session, check if users already logged in;
+  const { session } = useAuth();
+  useEffect(() => {
+    if(session) {
+      navigate('/dashboard');
+    }
+  }, [session, navigate]);
+
+
   return (
     <>
       <form onSubmit={handleLogin} className="form">

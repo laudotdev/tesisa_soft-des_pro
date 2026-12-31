@@ -12,7 +12,7 @@ const PrivateRoutes = ({ children }: LayoutProps) => {
     const { session } = useAuth();
 
     // checker debug
-    if(session === undefined) { 
+    if(session === null) { 
         console.log("Di ka nakalogin");
     }    
 
